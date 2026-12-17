@@ -1,0 +1,125 @@
+{
+  "name": "adamant-tradebot",
+  "version": "11.0.0",
+  "description": "ADAMANT's self-hosted market-making bot for crypto projects & token issuers. Volume, spread, liquidity, price ranges, and dynamic order books.",
+  "main": "app.js",
+  "bin": {
+    "mm": "bin/mm.js",
+    "adamant-tradebot": "bin/mm.js"
+  },
+  "files": [
+    "app.js",
+    "bin/",
+    "config.default.jsonc",
+    "docker/docker-compose.yml",
+    "Dockerfile",
+    "mm",
+    "modules/",
+    "types/",
+    "helpers/",
+    "trade/",
+    "api/",
+    "routes/",
+    "assets/",
+    "docker-entrypoint.sh"
+  ],
+  "scripts": {
+    "lint": "npx eslint -f visualstudio .",
+    "lint:fix": "npx eslint -f visualstudio --fix",
+    "lint:fixrule": "npx eslint -f visualstudio --no-eslintrc --fix --env node,es2021,commonjs --parser-options=ecmaVersion:12 --rule",
+    "typecheck:webui-api": "tsc -p tsconfig.webui-api.json --pretty false",
+    "typecheck:qutrade": "tsc -p tsconfig.qutrade.json --pretty false",
+    "start": "node app.js",
+    "start:config": "node app.js",
+    "start:dev": "node app.js dev",
+    "clear": "node app.js clear_db",
+    "clear:config": "node app.js",
+    "test": "node scripts/run-jest.js",
+    "test:general": "JEST_SCOPE=1 jest tests/general",
+    "test:features": "JEST_SCOPE=1 jest tests/features",
+    "test:api-webui": "JEST_SCOPE=1 jest tests/api-webui",
+    "test:trader": "JEST_SCOPE=1 jest tests/trader"
+  },
+  "keywords": [
+    "market-making",
+    "market making",
+    "trading bot",
+    "self-hosted",
+    "trading volume",
+    "bot",
+    "bitcoin",
+    "ethereum",
+    "trading",
+    "trade",
+    "order book",
+    "orderbook",
+    "exchange",
+    "arbitrage",
+    "crypto",
+    "cryptocurrency",
+    "spread",
+    "liquidity",
+    "target price",
+    "price watching",
+    "making price"
+  ],
+  "author": "ADAMANT community developers <devs@adamant.im>, ADAMANT Foundation <devs@adamant.im> (https://adamant.im)",
+  "private": false,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.8",
+    "@fastify/sensible": "^6.0.8",
+    "adamant-api": "^3.1.0",
+    "axios": "^1.21.1",
+    "deep-object-diff": "^1.1.9",
+    "fast-deep-equal": "^3.1.3",
+    "fast-jwt": "^6.3.7",
+    "fastify": "^5.12.7",
+    "json-parse-bigint": "^1.0.4",
+    "jsonminify": "^0.4.2",
+    "mongodb": "^7.9.1",
+    "pm2": "^7.1.1",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.3",
+    "@babel/eslint-parser": "^8.1.2",
+    "@babel/plugin-transform-runtime": "^8.1.2",
+    "@babel/preset-env": "^8.0.7",
+    "@babel/runtime": "^8.1.3",
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.6",
+    "axios-mock-adapter": "^2.1.0",
+    "eslint": "^10.15.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-formatter-visualstudio": "^9.0.1",
+    "globals": "^17.13.0",
+    "jest": "^30.5.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=9.0.1"
+  },
+  "overrides": {
+    "glob": "^14.0.3",
+    "minimatch": "^11.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adamant-im/adamant-tradebot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Adamant-im/adamant-tradebot/issues"
+  },
+  "homepage": "https://marketmaking.app"
+}
